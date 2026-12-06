@@ -63,7 +63,7 @@ export function Manifesto() {
           </h2>
           <p
             ref={quote}
-            className="mt-6 font-display text-[clamp(2rem,4.6vw,4.75rem)] font-semibold uppercase leading-[1.02] tracking-tight text-balance"
+            className="mt-6 font-display text-[clamp(2rem,4.6vw,4.75rem)] font-light leading-[1.02] tracking-tight text-balance"
           >
             O que parecia o fim virou um novo começo.
           </p>

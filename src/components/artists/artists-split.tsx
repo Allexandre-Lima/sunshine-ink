@@ -83,7 +83,8 @@ export function ArtistsSplit() {
                 )}
                 <div data-detail className="flex flex-wrap gap-3">
                   <a
-                    href={`/?artista=${a.slug}#orcamento`}
+                    href="#orcamento"
+                    onClick={() => window.dispatchEvent(new CustomEvent("pick-artist", { detail: a.name }))}
                     className="inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
                   >
                     Orçamento com {a.name.split(" ")[0]}

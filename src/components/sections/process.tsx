@@ -45,7 +45,7 @@ export function Process() {
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <p className="text-xs text-ink/60">sem mistério</p>
-          <h2 id="proc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+          <h2 id="proc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-light leading-[0.95] tracking-tight">
             Como é
             <br />
             tatuar comigo
@@ -64,7 +64,7 @@ export function Process() {
                   <span className="size-[5px] rounded-full bg-ink" />
                 </span>
                 <p className="text-xs text-ink/50">passo {i + 1}</p>
-                <h3 className="mt-1 font-display text-2xl font-semibold uppercase tracking-tight">{s.t}</h3>
+                <h3 className="mt-1 font-display text-2xl font-light tracking-tight">{s.t}</h3>
                 <p className="mt-2 max-w-md leading-relaxed text-ink/75">{s.d}</p>
               </li>
             ))}
@@ -75,7 +75,7 @@ export function Process() {
             <ul data-factors className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
               {bigTattooFactors.map((f) => (
                 <li key={f} className="overflow-hidden">
-                  <span data-factor className="block font-display text-[clamp(1.25rem,2.2vw,2rem)] font-semibold uppercase text-lime">
+                  <span data-factor className="block font-display text-[clamp(1.25rem,2.2vw,2rem)] font-light text-gold-light">
                     {f}
                   </span>
                 </li>

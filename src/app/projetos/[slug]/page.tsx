@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getProject((await params).slug);
-  return { title: p ? `${p.title} · Leticia Cardoso` : "Projeto" };
+  return { title: p ? `${p.title} · Sunshine Ink` : "Projeto" };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <main data-chapter="dark" className="min-h-svh">
         <ProjectReveal>
           <nav className="flex items-center justify-between px-5 py-5 text-xs md:px-10">
-            <Link href="/" className="text-bone/70 hover:text-bone">← Leticia Cardoso</Link>
+            <Link href="/" className="text-bone/70 hover:text-bone">← Sunshine Ink</Link>
             <Link href="/projetos" className="text-bone/70 hover:text-bone">todos os trabalhos</Link>
           </nav>
 
@@ -43,14 +43,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
 
             <div className="lg:sticky lg:top-10 lg:self-start">
-              <p data-reveal className="text-xs text-lime">capítulo {i + 1}</p>
-              <h1 data-reveal className="mt-4 font-display text-[clamp(2.5rem,6vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-tight">
+              <p data-reveal className="text-xs text-gold-light">capítulo {i + 1}</p>
+              <h1 data-reveal className="mt-4 font-display text-[clamp(2.5rem,6vw,6rem)] font-light leading-[0.92] tracking-tight">
                 {p.title}
               </h1>
               {p.story ? (
                 <p data-reveal className="mt-8 font-serif text-[clamp(1.35rem,2vw,1.85rem)] italic leading-snug text-bone/90">“{p.story}”</p>
               ) : (
-                <p data-reveal className="mt-8 text-sm text-bone/50">A história deste projeto entra aqui, contada pela Leticia.</p>
+                <p data-reveal className="mt-8 text-sm text-bone/50">A história deste projeto entra aqui, contada pela artista.</p>
               )}
               <dl data-reveal className="mt-10 grid grid-cols-2 gap-6 border-t border-bone/12 pt-6 text-sm">
                 <div>
@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <Link
                 data-reveal
                 href="/#orcamento"
-                className="mt-10 inline-flex min-h-12 items-center rounded-full bg-lime px-7 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+                className="mt-10 inline-flex min-h-12 items-center rounded-full bg-gold px-7 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
               >
                 quero um projeto assim
               </Link>
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="mx-auto flex max-w-[1400px] items-end justify-between gap-6">
               <div>
                 <p className="text-xs text-bone/50">próximo capítulo</p>
-                <p className="mt-2 font-display text-[clamp(2rem,6vw,6rem)] font-extrabold uppercase leading-none tracking-tight transition-transform duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:translate-x-2">
+                <p className="mt-2 font-display text-[clamp(2rem,6vw,6rem)] font-light leading-none tracking-tight transition-transform duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:translate-x-2">
                   {next.title} →
                 </p>
               </div>

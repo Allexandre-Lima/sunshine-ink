@@ -1,5 +1,5 @@
 import { SunHero } from "@/components/sun/sun-hero";
-import { Manifesto } from "@/components/manifesto/manifesto";
+import { Studio } from "@/components/studio/studio";
 import { ArtistsSplit } from "@/components/artists/artists-split";
 import { Chapters } from "@/components/chapters/chapters";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -14,7 +14,7 @@ export default async function Home() {
     <>
       <main>
         <SunHero image="/work/leticia-estudio-retrato.jpg" />
-        <Manifesto />
+        <Studio />
         <ArtistsSplit />
         <Chapters projects={featured} />
         <Process />

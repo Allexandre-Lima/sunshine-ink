@@ -2,6 +2,7 @@ export type Category = "realismo" | "blackwork" | "fechamentos" | "homenagens" |
 
 export type Project = {
   slug: string;
+  artist: "leticia" | "luisa";
   title: string;
   /** a história do cliente, na voz da Leticia */
   story: string;

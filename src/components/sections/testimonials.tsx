@@ -28,7 +28,7 @@ export function Testimonials() {
     <section ref={root} data-chapter="dark" className="px-5 py-24 md:px-10 lg:py-32" aria-labelledby="dep-titulo">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="dep-titulo" className="font-display text-[clamp(2rem,4.4vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+          <h2 id="dep-titulo" className="font-display text-[clamp(2rem,4.4vw,4.5rem)] font-light leading-[0.95] tracking-tight">
             Quem tatuou
             <br />
             conta melhor
@@ -43,7 +43,7 @@ export function Testimonials() {
               <a href={t.href} target="_blank" rel="noreferrer" className="group block">
                 <div className="relative aspect-[9/14] overflow-hidden rounded-sm bg-ink-2">
                   <Image src={t.image} alt={t.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]" />
-                  <span className="absolute bottom-4 left-4 rounded-full bg-lime px-3 py-1 text-xs text-ink">assistir no Instagram ↗</span>
+                  <span className="absolute bottom-4 left-4 rounded-full bg-gold px-3 py-1 text-xs text-ink">assistir no Instagram ↗</span>
                 </div>
                 <p className="mt-4 font-serif text-xl italic leading-snug">“{t.title}”</p>
               </a>

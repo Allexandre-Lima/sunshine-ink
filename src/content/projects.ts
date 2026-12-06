@@ -7,6 +7,7 @@ import type { Project } from "./types";
  */
 export const projects: Project[] = [
   {
+    artist: "leticia",
     slug: "polvo-perna",
     featured: true,
     title: "Polvo",
@@ -17,6 +18,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/polvo-perna.jpg", alt: "Polvo em realismo preto e cinza fechando joelho e canela", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "costas-relogio-leao",
     title: "Relógio e leão",
     story: "Um fechamento de costas que ela conseguiu fazer em 72 horas.",
@@ -26,6 +28,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/costas-relogio-leao.jpg", alt: "Costas fechadas com relógio quebrado, leão e rosas em realismo", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "costas-las-vegas",
     featured: true,
     title: "Las Vegas",
@@ -35,6 +38,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/costas-las-vegas.jpg", alt: "Costas com Estátua da Liberdade, letreiro de Las Vegas, roda-gigante e carro antigo", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "braco-pet-homenagens",
     featured: true,
     title: "Família no braço",
@@ -46,6 +50,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    artist: "leticia",
     slug: "costas-maior-projeto-leao",
     featured: true,
     title: "O maior projeto",
@@ -55,6 +60,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/costas-maior-projeto-leao.jpg", alt: "Leão em realismo com flores cobrindo costas e lateral", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "old-school-cobertura",
     featured: true,
     title: "Born to lose",
@@ -64,6 +70,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/old-school-cobertura.jpg", alt: "Antebraço com rosa dos ventos, faixas e flores vermelhas em old school", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "gueixa-hannya",
     featured: true,
     title: "Gueixa e hannya",
@@ -73,6 +80,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/gueixa-hannya.jpg", alt: "Rosto feminino com lágrimas e máscara hannya em realismo", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "rosto-mascaras",
     title: "Sorria agora, chore depois",
     story: "",
@@ -81,6 +89,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/rosto-mascaras.jpg", alt: "Rosto feminino com máscaras de teatro em realismo", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "retrato-isis",
     title: "Retrato",
     story: "",
@@ -89,6 +98,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/retrato-isis.jpg", alt: "Retrato de bebê em realismo com nome escrito", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "girassois-passaro",
     title: "Girassóis",
     story: "",
@@ -97,6 +107,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/girassois-passaro.jpg", alt: "Girassóis, galhos e passarinho em traço fino no ombro", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "sereia-fine-line",
     featured: true,
     title: "Sereia",
@@ -106,6 +117,7 @@ export const projects: Project[] = [
     images: [{ src: "/work/sereia-fine-line.jpg", alt: "Sereia em fine line no braço", kind: "resultado" }],
   },
   {
+    artist: "leticia",
     slug: "onca-felina",
     title: "Felina",
     story: "Tattoo com vibe de mulher felina.",
@@ -117,6 +129,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    artist: "leticia",
     slug: "lettering-nuca",
     title: "Lettering",
     story: "",

@@ -128,7 +128,7 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-bone">
         <h1
           ref={title}
-          className="font-display text-center font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.5rem,13.5vw,13rem)] md:text-[clamp(3rem,13vw,13rem)] will-change-transform"
+          className="font-display text-center font-light leading-[0.9] tracking-[-0.04em] text-[clamp(2.5rem,13.5vw,13rem)] md:text-[clamp(3rem,13vw,13rem)] will-change-transform"
         >
           Leticia
           <br />
@@ -146,7 +146,7 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
       </div>
 
       <p data-hero-caption className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-ink/70 px-4 py-2 text-xs text-bone backdrop-blur-sm md:bottom-10">
-        <span className="text-lime">●</span> relógio e leão, costas fechadas em 72h
+        <span className="text-gold-light">●</span> relógio e leão, costas fechadas em 72h
       </p>
     </section>
   );

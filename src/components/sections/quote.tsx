@@ -1,10 +1,11 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { site } from "@/content/site";
 
-type Answers = { local: string; tamanho: string; estilo: string; ideia: string; nome: string };
+type Answers = { artista: string; local: string; tamanho: string; estilo: string; ideia: string; nome: string };
 
 const questions: { key: keyof Answers; q: string; options?: string[]; placeholder?: string }[] = [
+  { key: "artista", q: "Com quem você quer tatuar?", options: ["Leticia Cardoso", "Luisa", "Ainda não sei"] },
   { key: "local", q: "Onde no corpo?", options: ["Braço", "Antebraço", "Perna", "Costas", "Peito", "Mão", "Costela", "Outro lugar"] },
   { key: "tamanho", q: "Qual o tamanho?", options: ["Pequena (até 10 cm)", "Média (10 a 20 cm)", "Grande (acima de 20 cm)", "Fechamento"] },
   { key: "estilo", q: "Qual estilo?", options: ["Realismo", "Blackwork", "Fine line / delicada", "Cobertura", "Homenagem", "Ainda não sei"] },
@@ -12,7 +13,7 @@ const questions: { key: keyof Answers; q: string; options?: string[]; placeholde
   { key: "nome", q: "Como posso te chamar?", placeholder: "Seu nome" },
 ];
 
-const empty: Answers = { local: "", tamanho: "", estilo: "", ideia: "", nome: "" };
+const empty: Answers = { artista: "", local: "", tamanho: "", estilo: "", ideia: "", nome: "" };
 
 export function Quote() {
   const [step, setStep] = useState(0);
@@ -22,11 +23,22 @@ export function Quote() {
 
   const message = useMemo(
     () =>
-      `Oi, Leticia! Vim pelo site e quero um orçamento.\n\n` +
-      `Nome: ${a.nome}\nLocal: ${a.local}\nTamanho: ${a.tamanho}\nEstilo: ${a.estilo}\n\nIdeia: ${a.ideia}`,
+      `Oi, Sunshine Ink! Vim pelo site e quero um orçamento.\n\n` +
+      `Artista: ${a.artista}\nNome: ${a.nome}\nLocal: ${a.local}\nTamanho: ${a.tamanho}\nEstilo: ${a.estilo}\n\nIdeia: ${a.ideia}`,
     [a],
   );
   const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+  // botão "Orçamento com ..." da seção de artistas já escolhe a artista e pula a 1ª pergunta
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const name = (e as CustomEvent<string>).detail;
+      setA({ ...empty, artista: name });
+      setStep(1);
+    };
+    window.addEventListener("pick-artist", onPick);
+    return () => window.removeEventListener("pick-artist", onPick);
+  }, []);
 
   const choose = (v: string) => {
     setA((x) => ({ ...x, [current.key]: v }));
@@ -38,15 +50,15 @@ export function Quote() {
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <p className="text-xs text-ink/60">orçamento</p>
-          <h2 id="orc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+          <h2 id="orc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-light leading-[0.95] tracking-tight">
             Vem montar
             <br />
-            esse projeto
+            <em className="text-gold">seu projeto</em>
             <br />
-            comigo
+            com a gente
           </h2>
           <p className="mt-6 max-w-sm leading-relaxed text-ink/70">
-            Responde rapidinho e a mensagem já chega pronta no meu WhatsApp, com tudo que eu preciso para te passar o valor.
+            Responde rapidinho e a mensagem já chega pronta no WhatsApp do estúdio, com tudo que a artista precisa para te passar o valor.
           </p>
         </div>
 
@@ -56,7 +68,7 @@ export function Quote() {
             {questions.map((_, i) => (
               <span key={i} className="h-[3px] flex-1 overflow-hidden rounded-full bg-bone/12">
                 <span
-                  className="block h-full origin-left bg-lime transition-transform duration-300 ease-[var(--ease-out)]"
+                  className="block h-full origin-left bg-gold transition-transform duration-300 ease-[var(--ease-out)]"
                   style={{ transform: `scaleX(${i < step ? 1 : 0})` }}
                 />
               </span>
@@ -77,8 +89,8 @@ export function Quote() {
                         key={o}
                         type="button"
                         onClick={() => choose(o)}
-                        className={`min-h-11 rounded-full border px-4 text-sm transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] [@media(hover:hover)]:hover:border-lime ${
-                          a[current.key] === o ? "border-lime bg-lime text-ink" : "border-bone/20"
+                        className={`min-h-11 rounded-full border px-4 text-sm transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] [@media(hover:hover)]:hover:border-gold ${
+                          a[current.key] === o ? "border-gold bg-gold text-ink" : "border-bone/20"
                         }`}
                       >
                         {o}
@@ -100,7 +112,7 @@ export function Quote() {
                         value={a.ideia}
                         onChange={(e) => setA((x) => ({ ...x, ideia: e.target.value }))}
                         placeholder={current.placeholder}
-                        className="w-full resize-none rounded-sm border border-bone/20 bg-transparent p-4 text-base outline-none focus:border-lime"
+                        className="w-full resize-none rounded-sm border border-bone/20 bg-transparent p-4 text-base outline-none focus:border-gold"
                       />
                     ) : (
                       <input
@@ -108,7 +120,7 @@ export function Quote() {
                         value={a.nome}
                         onChange={(e) => setA((x) => ({ ...x, nome: e.target.value }))}
                         placeholder={current.placeholder}
-                        className="min-h-12 w-full rounded-sm border border-bone/20 bg-transparent px-4 text-base outline-none focus:border-lime"
+                        className="min-h-12 w-full rounded-sm border border-bone/20 bg-transparent px-4 text-base outline-none focus:border-gold"
                       />
                     )}
                     <button
@@ -129,7 +141,7 @@ export function Quote() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 inline-flex min-h-12 items-center rounded-full bg-lime px-7 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+                  className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
                 >
                   enviar no WhatsApp ↗
                 </a>

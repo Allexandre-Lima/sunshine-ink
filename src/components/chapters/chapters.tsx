@@ -76,8 +76,8 @@ export function Chapters({ projects }: { projects: Project[] }) {
       >
         {/* abertura dos capítulos */}
         <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center min-[900px]:w-[38vw]">
-          <p className="text-xs text-lime">histórias em pele</p>
-          <h2 id="capitulos-titulo" className="mt-4 font-display text-[clamp(2.25rem,5vw,5.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold-light">trabalhos do estúdio</p>
+          <h2 id="capitulos-titulo" className="mt-4 font-display text-[clamp(2.25rem,5vw,5.5rem)] font-light leading-[0.95] tracking-tight">
             Cada tattoo
             <br />
             tem um
@@ -106,13 +106,13 @@ export function Chapters({ projects }: { projects: Project[] }) {
             </div>
             <div data-chapter-text className="flex flex-col justify-end gap-4 min-[900px]:pb-6">
               <p className="text-xs text-bone/50">
-                cap. {i + 1} · {p.bodyPart}
+                cap. {i + 1} · {p.bodyPart} · por {p.artist === "leticia" ? "Leticia" : "Luisa"}
               </p>
-              <h3 className="font-display text-[clamp(1.75rem,3.6vw,3.75rem)] font-semibold uppercase leading-none tracking-tight">{p.title}</h3>
+              <h3 className="font-display text-[clamp(1.75rem,3.6vw,3.75rem)] font-light leading-none italic">{p.title}</h3>
               {p.story ? (
                 <p className="max-w-md font-serif text-[clamp(1.15rem,1.6vw,1.5rem)] italic leading-snug text-bone/85">“{p.story}”</p>
               ) : null}
-              <Link href={`/projetos/${p.slug}`} className="w-fit text-sm text-lime underline-offset-4 hover:underline">
+              <Link href={`/projetos/${p.slug}`} className="w-fit text-sm text-gold-light underline-offset-4 hover:underline">
                 ler o capítulo →
               </Link>
               <ul className="flex flex-wrap gap-2 pt-1">
@@ -131,7 +131,7 @@ export function Chapters({ projects }: { projects: Project[] }) {
           className="flex w-[70vw] shrink-0 snap-end flex-col justify-center gap-3 min-[900px]:w-[30vw]"
         >
           <span className="text-xs text-bone/50">e muito mais</span>
-          <span className="font-display text-[clamp(2rem,4vw,4rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+          <span className="font-display text-[clamp(2rem,4vw,4rem)] font-light leading-[0.95] tracking-tight">
             Ver todos os trabalhos →
           </span>
         </Link>

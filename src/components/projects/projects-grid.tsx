@@ -12,6 +12,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
   const root = useRef<HTMLDivElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
   const [active, setActive] = useState<(typeof filters)[number]>("todos");
+  const [artist, setArtist] = useState<"todas" | "leticia" | "luisa">("todas");
 
   // Flip: grava as posições antes da troca e anima até as novas (as fotos se reorganizam em vez de piscar)
   useGSAP(
@@ -28,8 +29,15 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
       });
       flipState.current = null;
     },
-    { scope: root, dependencies: [active] },
+    { scope: root, dependencies: [active, artist] },
   );
+
+  const pickArtist = (v: typeof artist) => {
+    if (v === artist) return;
+    flipState.current = Flip.getState(root.current!.querySelectorAll("[data-flip-item]"));
+    setArtist(v);
+  };
+  const visible = projects.filter((p) => (active === "todos" || p.categories.includes(active)) && (artist === "todas" || p.artist === artist));
 
   const pick = (f: (typeof filters)[number]) => {
     if (f === active) return;
@@ -39,7 +47,20 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
 
   return (
     <div ref={root}>
-      <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por estilo">
+      <div className="mt-10 flex flex-wrap gap-6 border-b border-bone/10 pb-4" role="group" aria-label="Filtrar por artista">
+        {(["todas", "leticia", "luisa"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={artist === v}
+            onClick={() => pickArtist(v)}
+            className={`min-h-11 font-display text-2xl italic transition-colors duration-150 md:text-3xl ${artist === v ? "text-gold-light" : "text-bone/40 [@media(hover:hover)]:hover:text-bone/80"}`}
+          >
+            {v === "todas" ? "Todas as artistas" : v === "leticia" ? "Leticia" : "Luisa"}
+          </button>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por estilo">
         {filters.map((f) => (
           <button
             key={f}
@@ -47,7 +68,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
             aria-pressed={active === f}
             onClick={() => pick(f)}
             className={`min-h-11 rounded-full border px-4 text-sm transition-[transform,background-color,color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${
-              active === f ? "border-lime bg-lime text-ink" : "border-bone/20 [@media(hover:hover)]:hover:border-bone/60"
+              active === f ? "border-gold bg-gold text-ink" : "border-bone/20 [@media(hover:hover)]:hover:border-bone/60"
             }`}
           >
             {f === "todos" ? "Todos" : categoryLabel[f]}
@@ -57,20 +78,21 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
 
       <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
         {projects.map((p) => {
-          const show = active === "todos" || p.categories.includes(active);
+          const show = visible.includes(p);
           return (
             <li key={p.slug} data-flip-id={p.slug} data-flip-item className={show ? "" : "hidden"}>
               <Link href={`/projetos/${p.slug}`} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-ink-2">
                   <Image src={p.images[0].src} alt={p.images[0].alt} fill sizes="(min-width:1024px) 24vw, (min-width:768px) 32vw, 48vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.04]" />
                 </div>
-                <p className="mt-3 font-display text-sm font-semibold uppercase tracking-tight md:text-base">{p.title}</p>
+                <p className="mt-3 font-display text-sm font-light tracking-tight md:text-base">{p.title}</p>
                 <p className="text-xs text-bone/50">{p.bodyPart}</p>
               </Link>
             </li>
           );
         })}
       </ul>
+      {visible.length === 0 && <p className="mt-6 font-serif text-2xl italic text-bone/60">Os trabalhos da Luisa entram aqui em breve.</p>}
     </div>
   );
 }
