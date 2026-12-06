@@ -141,7 +141,7 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
       </div>
 
       <p data-hero-caption className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-ink/70 px-4 py-2 text-xs text-bone backdrop-blur-sm md:bottom-10">
-        <span className="text-lime">●</span> polvo, joelho e canela em uma sessão
+        <span className="text-lime">●</span> relógio e leão, costas fechadas em 72h
       </p>
     </section>
   );
