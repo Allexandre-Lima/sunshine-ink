@@ -41,36 +41,36 @@ export function Process() {
   );
 
   return (
-    <section ref={root} data-chapter="light" className="px-5 py-24 md:px-10 lg:py-32" aria-labelledby="proc-titulo">
+    <section ref={root} data-chapter="dark" className="px-5 py-24 md:px-10 lg:py-32" aria-labelledby="proc-titulo">
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p className="text-xs text-ink/60">sem mistério</p>
+          <p className="label">sem mistério</p>
           <h2 id="proc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-light leading-[0.95] tracking-tight">
             Como é
             <br />
-            tatuar comigo
+            tatuar com a gente
           </h2>
-          <div className="relative mt-10 aspect-square max-w-md overflow-hidden rounded-sm bg-bone-2">
+          <div className="relative mt-10 aspect-square max-w-md overflow-hidden rounded-sm bg-ink-2">
             <Image src="/work/rascunho-tablet-limpo.jpg" alt="Projeto de braço sendo desenhado no tablet" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" />
           </div>
         </div>
 
         <div>
           <ol data-steps className="relative grid gap-10 pl-8">
-            <span data-steps-line aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-ink/25" />
+            <span data-steps-line aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gradient-to-b from-gold via-gold/40 to-transparent" />
             {steps.map((s, i) => (
               <li key={s.t} data-step className="relative">
-                <span aria-hidden className="absolute -left-8 top-1.5 grid size-[15px] place-items-center rounded-full border border-ink bg-bone">
-                  <span className="size-[5px] rounded-full bg-ink" />
+                <span aria-hidden className="absolute -left-8 top-1.5 grid size-[15px] place-items-center rounded-full border border-gold bg-ink">
+                  <span className="size-[5px] rounded-full bg-gold" />
                 </span>
-                <p className="text-xs text-ink/50">passo {i + 1}</p>
+                <p className="label">passo {i + 1}</p>
                 <h3 className="mt-1 font-display text-2xl font-light tracking-tight">{s.t}</h3>
-                <p className="mt-2 max-w-md leading-relaxed text-ink/75">{s.d}</p>
+                <p className="mt-2 max-w-md leading-relaxed text-bone/75">{s.d}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-16 rounded-sm bg-ink p-7 text-bone md:p-9">
+          <div className="mt-16 rounded-sm border border-gold/20 bg-ink-2 p-7 text-bone md:p-9">
             <p className="font-serif text-2xl italic leading-snug">antes de fechar uma tattoo grande, olha só:</p>
             <ul data-factors className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
               {bigTattooFactors.map((f) => (

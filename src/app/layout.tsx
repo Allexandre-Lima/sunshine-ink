@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SunGlow } from "@/components/sun/sun-glow";
 import "./globals.css";
 
 const cormorant = Cormorant({ subsets: ["latin"], variable: "--font-cormorant", weight: ["300", "400", "500", "600"], style: ["normal", "italic"] });
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="pt-BR" className={`${cormorant.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans">
         <SmoothScroll>{children}</SmoothScroll>
+        <SunGlow />
       </body>
     </html>
   );

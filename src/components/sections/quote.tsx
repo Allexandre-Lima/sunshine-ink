@@ -46,10 +46,10 @@ export function Quote() {
   };
 
   return (
-    <section id="orcamento" data-chapter="light" className="px-5 py-24 md:px-10 lg:py-32" aria-labelledby="orc-titulo">
+    <section id="orcamento" data-chapter="dark" className="px-5 py-24 md:px-10 lg:py-32" aria-labelledby="orc-titulo">
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
-          <p className="text-xs text-ink/60">orçamento</p>
+          <p className="label">orçamento</p>
           <h2 id="orc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-light leading-[0.95] tracking-tight">
             Vem montar
             <br />
@@ -57,12 +57,12 @@ export function Quote() {
             <br />
             com a gente
           </h2>
-          <p className="mt-6 max-w-sm leading-relaxed text-ink/70">
+          <p className="mt-6 max-w-sm leading-relaxed text-bone/70">
             Responde rapidinho e a mensagem já chega pronta no WhatsApp do estúdio, com tudo que a artista precisa para te passar o valor.
           </p>
         </div>
 
-        <div className="rounded-sm bg-ink p-6 text-bone md:p-10">
+        <div className="rounded-sm border border-gold/20 bg-ink-2 p-6 text-bone shadow-[0_0_120px_-40px_rgba(201,164,90,0.35)] md:p-10">
           {/* progresso */}
           <div className="flex gap-1.5" aria-hidden>
             {questions.map((_, i) => (
@@ -78,7 +78,7 @@ export function Quote() {
           <div key={step} className="quote-step mt-8 min-h-[300px]">
             {!done ? (
               <>
-                <p className="text-xs text-bone/50">
+                <p className="label">
                   {step + 1} de {questions.length}
                 </p>
                 <h3 className="mt-2 font-serif text-[clamp(1.6rem,2.6vw,2.25rem)] italic leading-tight">{current.q}</h3>
@@ -126,7 +126,7 @@ export function Quote() {
                     <button
                       type="submit"
                       disabled={!a[current.key].trim()}
-                      className="mt-4 min-h-11 rounded-full bg-bone px-6 text-sm text-ink transition-[transform,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] disabled:opacity-40"
+                      className="mt-4 min-h-11 rounded-full bg-gold px-6 text-sm text-ink transition-[transform,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] disabled:opacity-40"
                     >
                       continuar
                     </button>
@@ -136,7 +136,7 @@ export function Quote() {
             ) : (
               <>
                 <h3 className="font-serif text-[clamp(1.6rem,2.6vw,2.25rem)] italic leading-tight">Tudo pronto, {a.nome}.</h3>
-                <pre className="mt-6 whitespace-pre-wrap rounded-sm bg-ink-2 p-5 font-mono text-sm leading-relaxed text-bone/80">{message}</pre>
+                <pre className="mt-6 whitespace-pre-wrap rounded-sm bg-ink p-5 font-mono text-sm leading-relaxed text-bone/80">{message}</pre>
                 <a
                   href={href}
                   target="_blank"

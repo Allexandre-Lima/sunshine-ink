@@ -48,8 +48,11 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 
 /* Capítulos alternados: escuro / claro */
-[data-chapter="dark"] { background: var(--ink); color: var(--bone); }
-[data-chapter="light"] { background: var(--bone); color: var(--ink); }
+[data-chapter="dark"] { background: transparent; color: var(--bone); }
+[data-chapter="light"] { background: var(--ink); color: var(--bone); }
+
+/* etiqueta da marca: mono pequena, espaçada, dourada */
+.label { font-family: var(--font-jetbrains-mono); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
 
 ::selection { background: var(--gold); color: var(--ink); }
 

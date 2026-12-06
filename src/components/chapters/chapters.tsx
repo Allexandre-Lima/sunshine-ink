@@ -76,7 +76,7 @@ export function Chapters({ projects }: { projects: Project[] }) {
       >
         {/* abertura dos capítulos */}
         <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center min-[900px]:w-[38vw]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold-light">trabalhos do estúdio</p>
+          <p className="label">trabalhos do estúdio</p>
           <h2 id="capitulos-titulo" className="mt-4 font-display text-[clamp(2.25rem,5vw,5.5rem)] font-light leading-[0.95] tracking-tight">
             Cada tattoo
             <br />
@@ -105,7 +105,7 @@ export function Chapters({ projects }: { projects: Project[] }) {
               />
             </div>
             <div data-chapter-text className="flex flex-col justify-end gap-4 min-[900px]:pb-6">
-              <p className="text-xs text-bone/50">
+              <p className="label">
                 cap. {i + 1} · {p.bodyPart} · por {p.artist === "leticia" ? "Leticia" : "Luisa"}
               </p>
               <h3 className="font-display text-[clamp(1.75rem,3.6vw,3.75rem)] font-light leading-none italic">{p.title}</h3>
