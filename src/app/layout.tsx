@@ -3,6 +3,10 @@ import { Cormorant, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SunGlow } from "@/components/sun/sun-glow";
 import { SiteNav } from "@/components/site-nav";
+import { Preloader } from "@/components/preloader";
+import { SunCursor } from "@/components/sun-cursor";
+import { PageTransition } from "@/components/page-transition";
+import { introBootScript } from "@/lib/intro";
 import "./globals.css";
 
 const cormorant = Cormorant({ subsets: ["latin"], variable: "--font-cormorant", weight: ["300", "400", "500", "600"], style: ["normal", "italic"] });
@@ -17,11 +21,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${cormorant.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+      </head>
       <body className="font-sans">
-        <SiteNav />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <SiteNav />
+          {children}
+          <PageTransition />
+        </SmoothScroll>
         <SunGlow />
+        <SunCursor />
+        <Preloader />
       </body>
     </html>
   );

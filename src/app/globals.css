@@ -64,3 +64,8 @@ html.lenis, html.lenis body { height: auto; }
 .quote-step { animation: quote-in 260ms var(--ease-out) both; }
 @keyframes quote-in { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } }
 @media (prefers-reduced-motion: reduce) { .quote-step { animation: none; } }
+
+/* preloader some antes da pintura para quem já viu a abertura */
+html.intro-done [data-preloader] { display: none; }
+/* cursor de sol: esconde a seta só onde o sol substitui (campos de texto mantêm o cursor normal) */
+html.has-sun-cursor, html.has-sun-cursor a, html.has-sun-cursor button, html.has-sun-cursor label { cursor: none; }

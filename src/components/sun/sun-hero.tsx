@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
+import { whenIntroDone } from "@/lib/intro";
 
 // Raios gerados de forma determinística (sem Math.random no render, evita diferença SSR/cliente)
 const RAYS = Array.from({ length: 72 }, (_, i) => {
@@ -37,7 +38,8 @@ export function SunHero({ image }: { image: string }) {
           }
 
           // 1) o sol nasce: núcleo acende, raios se desenham do centro para fora, depois o nome sobe
-          const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+          const intro = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+          const stopWait = whenIntroDone(() => intro.play());
           intro
             .from("[data-sun-core]", { scale: 0, opacity: 0, duration: 1.4, transformOrigin: "50% 50%" })
             .to(rays, { strokeDashoffset: 0, duration: 1.6, stagger: { each: 0.012, from: "random" } }, 0.15)
@@ -60,6 +62,7 @@ export function SunHero({ image }: { image: string }) {
             .from("[data-sun-caption]", { opacity: 0, y: 20, duration: 0.3 }, 0.75);
 
           ScrollTrigger.refresh();
+          return () => stopWait();
         },
       );
     },
