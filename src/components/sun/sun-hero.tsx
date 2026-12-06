@@ -104,8 +104,8 @@ export function SunHero({ image }: { image: string }) {
       </div>
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 pb-[18svh] text-center">
-        <h1 data-sun-title className="font-display text-[clamp(3rem,12vw,11rem)] uppercase leading-none tracking-[0.06em] text-bone">
-          Sunshine Ink
+        <h1 data-sun-title className="font-display text-[clamp(3.25rem,17vw,11rem)] uppercase leading-[0.95] md:text-[clamp(3rem,12vw,11rem)] tracking-[0.06em] text-bone">
+          <span className="block md:inline">Sunshine</span> <span className="block md:inline">Ink</span>
         </h1>
       </div>
       <div className="absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-2 text-center">

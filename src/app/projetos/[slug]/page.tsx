@@ -26,12 +26,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <main data-chapter="dark" className="min-h-svh">
+      <main data-chapter="dark" className="min-h-svh pt-20">
         <ProjectReveal>
-          <nav className="flex items-center justify-between px-5 py-5 text-xs md:px-10">
-            <Link href="/" className="text-bone/70 hover:text-bone">← Sunshine Ink</Link>
-            <Link href="/projetos" className="text-bone/70 hover:text-bone">todos os trabalhos</Link>
-          </nav>
 
           <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pb-24 pt-6 md:px-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div className="grid gap-4">
@@ -43,7 +39,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
 
             <div className="lg:sticky lg:top-10 lg:self-start">
-              <p data-reveal className="text-xs text-gold-light">capítulo {i + 1}</p>
+              <p data-reveal className="label">capítulo {i + 1} · por {p.artist === "leticia" ? "Leticia" : "Luisa"}</p>
               <h1 data-reveal className="mt-4 font-display text-[clamp(2.5rem,6vw,6rem)] font-light leading-[0.92] tracking-tight">
                 {p.title}
               </h1>
@@ -54,16 +50,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
               <dl data-reveal className="mt-10 grid grid-cols-2 gap-6 border-t border-bone/12 pt-6 text-sm">
                 <div>
-                  <dt className="text-bone/50">local</dt>
+                  <dt className="label">local</dt>
                   <dd className="mt-1">{p.bodyPart}</dd>
                 </div>
                 <div>
-                  <dt className="text-bone/50">estilo</dt>
+                  <dt className="label">estilo</dt>
                   <dd className="mt-1">{p.categories.map((c) => categoryLabel[c]).join(" · ")}</dd>
                 </div>
                 {p.sessions ? (
                   <div>
-                    <dt className="text-bone/50">tempo</dt>
+                    <dt className="label">tempo</dt>
                     <dd className="mt-1">{p.sessions}</dd>
                   </div>
                 ) : null}
