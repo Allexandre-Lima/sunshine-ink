@@ -60,6 +60,7 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
           },
         });
         tl.to(title.current, { scale: 0.86, yPercent: -18, ease: "none" }, 0)
+          .to(title.current, { opacity: 0, filter: "blur(6px)", ease: "power1.in", duration: 0.35 }, 0.45)
           .to("[data-hero-fade]", { opacity: 0, ease: "none", duration: 0.3 }, 0)
           .fromTo("[data-hero-photo]", { scale: 1.12 }, { scale: 1, ease: "none" }, 0)
           .from("[data-hero-caption]", { opacity: 0, y: 16, ease: "power2.out", duration: 0.25 }, 0.7);
@@ -120,10 +121,10 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
       )}
 
       {/* camada 3: nome e textos */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-bone mix-blend-difference">
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-bone">
         <h1
           ref={title}
-          className="font-display text-center font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(3rem,16vw,13rem)] md:text-[clamp(3rem,13vw,13rem)] will-change-transform"
+          className="font-display text-center font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.5rem,13.5vw,13rem)] md:text-[clamp(3rem,13vw,13rem)] will-change-transform"
         >
           Leticia
           <br />
