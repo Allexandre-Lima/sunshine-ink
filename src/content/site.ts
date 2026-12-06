@@ -20,12 +20,6 @@ export const testimonials = [
     image: "/work/depoimento-braco-limpo.jpg",
     alt: "Cliente que fez a primeira tattoo com a Leticia",
   },
-  {
-    title: "como é tatuar comigo, sem mistério",
-    href: "https://www.instagram.com/p/Dfidia7AfgT/",
-    image: "/work/como-e-tatuar-comigo.jpg",
-    alt: "Leticia mostrando o estúdio",
-  },
 ];
 
 /** "seis coisas que mudam o resultado e a sua experiência" (legenda dela) */

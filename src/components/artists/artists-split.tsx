@@ -57,10 +57,10 @@ export function ArtistsSplit() {
             className="relative flex min-h-[70svh] flex-1 basis-0 overflow-hidden rounded-sm bg-ink-2 min-[900px]:min-h-0"
           >
             {a.portrait ? (
-              <Image data-portrait src={a.portrait} alt={`Retrato de ${a.name}`} fill sizes="(min-width:900px) 60vw, 100vw" className="scale-[1.08] object-cover grayscale-[0.6]" />
+              <Image data-portrait src={a.portrait} alt={`Trabalho de ${a.name}`} fill sizes="(min-width:900px) 60vw, 100vw" className="scale-[1.08] object-cover grayscale-[0.6]" />
             ) : (
               <div data-portrait className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(201,164,90,0.28),transparent_60%)]">
-                <span className="absolute left-1/2 top-[35%] -translate-x-1/2 -translate-y-1/2 font-mono text-[11px] uppercase tracking-[0.3em] text-gold/70">retrato em breve</span>
+                <span className="absolute left-1/2 top-[35%] -translate-x-1/2 -translate-y-1/2 font-mono text-[11px] uppercase tracking-[0.3em] text-gold/70">trabalhos em breve</span>
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />

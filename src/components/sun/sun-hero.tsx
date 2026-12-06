@@ -69,7 +69,7 @@ export function SunHero({ image }: { image: string }) {
   return (
     <section ref={root} className="relative h-svh overflow-hidden bg-ink">
       <div data-sun-photo className="absolute inset-0" style={{ clipPath: "circle(0% at 50% 50%)" }}>
-        <Image src={image} alt="Estúdio Sunshine Ink" fill priority sizes="100vw" className="object-cover" />
+        <Image src={image} alt="Costas fechadas com relógio, leão e rosas, feitas no Sunshine Ink" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_30%,rgba(10,9,7,0.75))]" />
         <p data-sun-caption className="absolute bottom-8 left-5 max-w-sm font-serif text-2xl italic text-bone md:left-10 md:text-3xl">
           Um estúdio em Londrina para histórias que ficam na pele.

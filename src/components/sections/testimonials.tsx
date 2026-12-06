@@ -37,7 +37,7 @@ export function Testimonials() {
             mais depoimentos nos destaques do Instagram ↗
           </a>
         </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
           {testimonials.map((t) => (
             <li key={t.href} data-t-card>
               <a href={t.href} target="_blank" rel="noreferrer" className="group block">

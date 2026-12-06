@@ -50,7 +50,7 @@ export function Studio() {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <div data-studio-photo className="relative aspect-[16/11] overflow-hidden rounded-sm bg-ink-2">
-            <Image src="/work/leticia-estudio-retrato.jpg" alt="Sala do estúdio Sunshine Ink" fill sizes="(min-width:1024px) 58vw, 100vw" className="scale-[1.18] object-cover object-[50%_40%]" />
+            <Image src="/work/costas-las-vegas.jpg" alt="Costas fechadas com Las Vegas em realismo" fill sizes="(min-width:1024px) 58vw, 100vw" className="scale-[1.18] object-cover object-[50%_35%]" />
           </div>
           <div className="flex flex-col justify-between gap-10">
             <div data-studio-photo className="relative aspect-[4/3] overflow-hidden rounded-sm bg-ink-2">
