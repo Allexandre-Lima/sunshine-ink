@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import type { Project } from "@/content/types";
@@ -111,6 +112,9 @@ export function Chapters({ projects }: { projects: Project[] }) {
               {p.story ? (
                 <p className="max-w-md font-serif text-[clamp(1.15rem,1.6vw,1.5rem)] italic leading-snug text-bone/85">“{p.story}”</p>
               ) : null}
+              <Link href={`/projetos/${p.slug}`} className="w-fit text-sm text-lime underline-offset-4 hover:underline">
+                ler o capítulo →
+              </Link>
               <ul className="flex flex-wrap gap-2 pt-1">
                 {p.categories.map((c) => (
                   <li key={c} className="rounded-full border border-bone/20 px-3 py-1 text-[11px] text-bone/70">
@@ -122,7 +126,15 @@ export function Chapters({ projects }: { projects: Project[] }) {
           </article>
         ))}
 
-        <div className="w-[60vw] shrink-0 snap-end min-[900px]:w-[24vw]" aria-hidden />
+        <Link
+          href="/projetos"
+          className="flex w-[70vw] shrink-0 snap-end flex-col justify-center gap-3 min-[900px]:w-[30vw]"
+        >
+          <span className="text-xs text-bone/50">e muito mais</span>
+          <span className="font-display text-[clamp(2rem,4vw,4rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+            Ver todos os trabalhos →
+          </span>
+        </Link>
       </div>
     </section>
   );
