@@ -60,7 +60,7 @@ export function Footer() {
         </div>
 
         {/* redes: estúdio e artistas (Luisa entra quando tivermos o @ dela) */}
-        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+        <ul className="mt-8 flex flex-wrap justify-center gap-8 md:gap-10">
           {socials.map((sx) => (
             <li key={sx.href} data-footer-col>
               <a
@@ -68,15 +68,12 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${sx.who}: ${sx.handle}`}
-                className="group flex min-h-12 items-center gap-3 rounded-full border border-gold/30 py-2 pl-2 pr-5 transition-[transform,border-color,background-color] duration-200 ease-[var(--ease-out)] active:scale-[0.97] [@media(hover:hover)]:hover:border-gold [@media(hover:hover)]:hover:bg-gold/10"
+                className="group flex flex-col items-center gap-3 transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
               >
-                <span className="grid size-9 place-items-center rounded-full bg-gold/15 text-gold-light transition-[transform,background-color,color] duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:rotate-[-8deg] [@media(hover:hover)]:group-hover:bg-gold [@media(hover:hover)]:group-hover:text-ink">
+                <span className="grid size-16 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold-light transition-[transform,background-color,color,border-color] duration-300 ease-[var(--ease-out)] [&_svg]:size-6 [@media(hover:hover)]:group-hover:rotate-[-8deg] [@media(hover:hover)]:group-hover:border-gold [@media(hover:hover)]:group-hover:bg-gold [@media(hover:hover)]:group-hover:text-ink">
                   {sx.icon === "ig" ? <InstagramIcon /> : <WhatsAppIcon />}
                 </span>
-                <span className="text-left leading-tight">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-gold">{sx.who}</span>
-                  <span className="block text-sm text-bone/85">{sx.handle}</span>
-                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold">{sx.who}</span>
               </a>
             </li>
           ))}
