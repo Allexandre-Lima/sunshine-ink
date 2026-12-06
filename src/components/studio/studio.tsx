@@ -5,7 +5,7 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { site } from "@/content/site";
 
 /** O estúdio como marca: frase que acende ao ler, fotos do espaço e o marquee. Texto factual até o estúdio validar. */
-export function Studio() {
+export function Studio({ projectCount }: { projectCount: number }) {
   const root = useRef<HTMLElement>(null);
   const line = useRef<HTMLParagraphElement>(null);
 
@@ -21,10 +21,15 @@ export function Studio() {
         // raio dourado que se desenha ao entrar
         gsap.fromTo("[data-studio-rule]", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "[data-studio-rule]", start: "top 85%" } });
         gsap.utils.toArray<HTMLElement>("[data-studio-photo]").forEach((el, i) => {
-          gsap.fromTo(el, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.out", delay: i * 0.08, scrollTrigger: { trigger: el, start: "top 85%" } });
+          gsap.fromTo(el, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 1.6, ease: "expo.out", delay: i * 0.12, scrollTrigger: { trigger: el, start: "top 85%" } });
           gsap.fromTo(el.querySelector("img"), { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
         });
         gsap.from("[data-studio-fact]", { opacity: 0, y: 16, duration: 0.8, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: "[data-studio-facts]", start: "top 85%" } });
+        gsap.utils.toArray<HTMLElement>("[data-count-to]").forEach((el) => {
+          const end = Number(el.dataset.countTo);
+          const o = { v: 0 };
+          gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%" }, onUpdate: () => { el.textContent = String(Math.round(o.v)); } });
+        });
         gsap.to("[data-marquee-track]", { xPercent: -50, ease: "none", duration: 32, repeat: -1 });
         return () => split.revert();
       });
@@ -33,6 +38,11 @@ export function Studio() {
   );
 
   const marquee = Array.from({ length: 6 }, () => "histórias em arte na pele");
+  const stats = [
+    { n: projectCount, suffix: "", label: "trabalhos no portfólio" },
+    { n: 2, suffix: "", label: "artistas no estúdio" },
+    { n: 72, suffix: "h", label: "no maior fechamento" },
+  ];
   const facts = [
     { k: "onde", v: `${site.address}\n${site.city}` },
     { k: "quem", v: "Leticia Cardoso\nLuisa" },
@@ -56,6 +66,16 @@ export function Studio() {
             <div data-studio-photo className="relative aspect-[4/5] overflow-hidden rounded-sm bg-ink-2">
               <Image src="/work/polvo-perna.jpg" alt="Polvo fechando joelho e canela" fill sizes="(min-width:1024px) 40vw, 100vw" className="scale-[1.18] object-cover object-[50%_35%]" />
             </div>
+            <dl className="grid grid-cols-3 gap-4 border-y border-gold/15 py-6">
+              {stats.map((st) => (
+                <div key={st.label}>
+                  <dd className="font-display text-[clamp(2.5rem,4vw,3.75rem)] font-light leading-none text-gold-light">
+                    <span data-count-to={st.n}>{st.n}</span>{st.suffix}
+                  </dd>
+                  <dt className="mt-2 text-xs text-bone/60">{st.label}</dt>
+                </div>
+              ))}
+            </dl>
             <dl data-studio-facts className="grid grid-cols-3 gap-4 text-sm">
               {facts.map((f) => (
                 <div key={f.k} data-studio-fact>

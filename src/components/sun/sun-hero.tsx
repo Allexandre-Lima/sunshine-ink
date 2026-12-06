@@ -53,7 +53,18 @@ export function SunHero({ image }: { image: string }) {
           const tl = gsap.timeline({
             scrollTrigger: { trigger: root.current, start: "top top", end: "+=140%", scrub: 0.8, pin: true, refreshPriority: 10 },
           });
+          // raios inclinam de leve na direção do mouse (só com mouse)
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            const rx = gsap.quickTo("[data-sun-tilt]", "rotationX", { duration: 1.2, ease: "power3.out" });
+            const ry = gsap.quickTo("[data-sun-tilt]", "rotationY", { duration: 1.2, ease: "power3.out" });
+            const onMove = (e: PointerEvent) => {
+              rx(((e.clientY / innerHeight) - 0.5) * -14);
+              ry(((e.clientX / innerWidth) - 0.5) * 18);
+            };
+            root.current!.addEventListener("pointermove", onMove);
+          }
           tl.to("[data-sun-wrap]", { scale: 4.5, ease: "power2.in" }, 0)
+            .to("[data-sun-tilt]", { rotation: 75, ease: "power1.in" }, 0)
             .to(rays, { opacity: 0, ease: "none" }, 0.2)
             .to("[data-sun-core]", { opacity: 0, ease: "none", duration: 0.5 }, 0.35)
             .to("[data-sun-title], [data-sun-sub]", { opacity: 0, y: -40, filter: "blur(6px)", ease: "none", duration: 0.4 }, 0)
@@ -79,7 +90,8 @@ export function SunHero({ image }: { image: string }) {
         </p>
       </div>
 
-      <div data-sun-wrap className="pointer-events-none absolute inset-0">
+      <div data-sun-wrap className="pointer-events-none absolute inset-0 [perspective:1200px]">
+        <div data-sun-tilt className="absolute inset-0">
         <svg data-sun-svg viewBox="-520 -520 1040 1040" className="absolute left-1/2 top-1/2 h-[min(130vw,130svh)] w-[min(130vw,130svh)] -translate-x-1/2 -translate-y-1/2" aria-hidden>
           <defs>
             <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
@@ -104,6 +116,7 @@ export function SunHero({ image }: { image: string }) {
             />
           ))}
         </svg>
+        </div>
       </div>
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 pb-[18svh] text-center">

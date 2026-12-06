@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { bigTattooFactors } from "@/content/site";
 
 const steps = [
@@ -26,7 +26,15 @@ export function Process() {
           scrollTrigger: { trigger: "[data-steps]", start: "top 75%" },
         });
         // linha que se desenha enquanto os passos passam
-        gsap.fromTo("[data-steps-line]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 70%", end: "bottom 60%", scrub: true } });
+        gsap.fromTo("[data-steps-line]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 60%", end: "bottom 60%", scrub: true } });
+        gsap.fromTo("[data-steps-head]", { top: "0%" }, { top: "100%", ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 60%", end: "bottom 60%", scrub: true } });
+        gsap.utils.toArray<HTMLElement>("[data-step]").forEach((li) => {
+          const lit = (on: boolean) => {
+            gsap.to(li.querySelector("[data-marker]"), { backgroundColor: on ? "#c9a45a" : "#0b0b0a", scale: on ? 1.25 : 1, boxShadow: on ? "0 0 18px rgba(232,196,120,0.7)" : "0 0 0 rgba(0,0,0,0)", duration: 0.35, ease: "power3.out" });
+            gsap.to(li.querySelector("h3"), { color: on ? "#f3dc9a" : "#ede8df", duration: 0.35 });
+          };
+          ScrollTrigger.create({ trigger: li, start: "top 60%", onEnter: () => lit(true), onLeaveBack: () => lit(false) });
+        });
         gsap.from("[data-factor]", {
           yPercent: 100,
           duration: 0.9,
@@ -57,10 +65,14 @@ export function Process() {
 
         <div>
           <ol data-steps className="relative grid gap-10 pl-8">
-            <span data-steps-line aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gradient-to-b from-gold via-gold/40 to-transparent" />
+            <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-bone/10" />
+            <span data-steps-line aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gradient-to-b from-gold/40 to-gold-light" />
+            <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px">
+              <span data-steps-head className="absolute left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-light shadow-[0_0_24px_6px_rgba(232,196,120,0.55)]" />
+            </span>
             {steps.map((s, i) => (
               <li key={s.t} data-step className="relative">
-                <span aria-hidden className="absolute -left-8 top-1.5 grid size-[15px] place-items-center rounded-full border border-gold bg-ink">
+                <span aria-hidden data-marker className="absolute -left-8 top-1.5 z-10 grid size-[15px] place-items-center rounded-full border border-gold bg-ink">
                   <span className="size-[5px] rounded-full bg-gold" />
                 </span>
                 <p className="label">passo {i + 1}</p>

@@ -20,7 +20,7 @@ export default async function Home() {
     <>
       <main>
         <SunHero image="/work/costas-relogio-leao.jpg" />
-        <Studio />
+        <Studio projectCount={all.length} />
         <SunDivider />
         <ArtistsSplit />
         <SunDivider />

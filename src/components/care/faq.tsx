@@ -30,7 +30,8 @@ export function Faq() {
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <li key={f.q} data-faq className="border-b border-bone/12">
+              <li key={f.q} data-faq className="relative border-b border-bone/12">
+                <span aria-hidden className={`absolute -left-4 top-4 bottom-4 w-px origin-top bg-gradient-to-b from-gold-light to-transparent shadow-[0_0_12px_rgba(232,196,120,0.6)] transition-transform duration-300 ease-[var(--ease-out)] ${isOpen ? "scale-y-100" : "scale-y-0"}`} />
                 <button
                   type="button"
                   aria-expanded={isOpen}

@@ -32,6 +32,7 @@ export function CareGuide() {
             sun.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
           },
         }, 0);
+        tl.fromTo("[data-care-warm]", { opacity: 0 }, { opacity: 1, duration: n }, 0);
         tl.to("[data-care-rays]", { rotate: 180, transformOrigin: "50% 50%", duration: n }, 0);
         stages.forEach((s, i) => {
           if (i > 0) {
@@ -48,8 +49,9 @@ export function CareGuide() {
 
   return (
     <section ref={root} id="cuidados" data-chapter="dark" aria-labelledby="cuidados-titulo">
-      <div data-care-stage className="relative px-5 py-24 md:px-10 min-[900px]:flex min-[900px]:h-svh min-[900px]:flex-col min-[900px]:justify-center min-[900px]:py-0">
-        <div className="mx-auto w-full max-w-[1400px]">
+      <div data-care-stage className="relative overflow-hidden px-5 py-24 md:px-10 min-[900px]:flex min-[900px]:h-svh min-[900px]:flex-col min-[900px]:justify-center min-[900px]:py-0">
+        <div data-care-warm aria-hidden className="pointer-events-none absolute inset-0 opacity-0" style={{ background: "radial-gradient(120% 70% at 50% 100%, rgba(214,128,58,0.22), rgba(150,80,30,0.08) 45%, transparent 75%)" }} />
+        <div className="relative mx-auto w-full max-w-[1400px]">
           <p className="label">depois da sessão</p>
           <h2 id="cuidados-titulo" className="mt-4 font-display text-[clamp(2.25rem,5vw,5rem)] font-light leading-[0.95]">
             Guia de <em className="text-gold-light">cicatrização</em>

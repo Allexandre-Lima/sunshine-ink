@@ -39,6 +39,9 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
   };
   const visible = projects.filter((p) => (active === "todos" || p.categories.includes(active)) && (artist === "todas" || p.artist === artist));
 
+  const count = (f: (typeof filters)[number]) =>
+    projects.filter((p) => (f === "todos" || p.categories.includes(f)) && (artist === "todas" || p.artist === artist)).length;
+
   const pick = (f: (typeof filters)[number]) => {
     if (f === active) return;
     flipState.current = Flip.getState(root.current!.querySelectorAll("[data-flip-item]"));
@@ -57,6 +60,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
             className={`min-h-11 font-display text-2xl italic transition-colors duration-150 md:text-3xl ${artist === v ? "text-gold-light" : "text-bone/40 [@media(hover:hover)]:hover:text-bone/80"}`}
           >
             {v === "todas" ? "Todas as artistas" : v === "leticia" ? "Leticia" : "Luisa"}
+            <sup className="ml-1 font-mono text-xs not-italic opacity-60">{projects.filter((p) => v === "todas" || p.artist === v).length}</sup>
           </button>
         ))}
       </div>
@@ -72,6 +76,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
             }`}
           >
             {f === "todos" ? "Todos" : categoryLabel[f]}
+            <sup className="ml-1 font-mono text-[10px] opacity-60">{count(f)}</sup>
           </button>
         ))}
       </div>
@@ -81,7 +86,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           const show = visible.includes(p);
           return (
             <li key={p.slug} data-flip-id={p.slug} data-flip-item className={show ? "" : "hidden"}>
-              <Link href={`/projetos/${p.slug}`} className="group block">
+              <Link href={`/projetos/${p.slug}`} data-cursor="ver" className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-ink-2">
                   <Image src={p.images[0].src} alt={p.images[0].alt} fill sizes="(min-width:1024px) 24vw, (min-width:768px) 32vw, 48vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.04]" />
                 </div>

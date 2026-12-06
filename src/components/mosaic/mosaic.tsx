@@ -99,7 +99,7 @@ export function Mosaic({ projects }: { projects: Project[] }) {
         >
           {list.map((p, i) => (
             <li key={p.slug} data-tile style={{ "--gc": SPANS[i][0], "--gr": SPANS[i][1] } as React.CSSProperties} className={`group relative overflow-hidden rounded-sm bg-ink-2 [transform-style:preserve-3d] ${i === FOCUS ? "z-10" : ""} min-[900px]:[grid-column:var(--gc)] min-[900px]:[grid-row:var(--gr)] aspect-[4/5] min-[900px]:aspect-auto`}>
-              <Link href={`/projetos/${p.slug}`} className="absolute inset-0" aria-label={`${p.title}, ${p.bodyPart}`}>
+              <Link href={`/projetos/${p.slug}`} data-cursor="ver" className="absolute inset-0" aria-label={`${p.title}, ${p.bodyPart}`}>
                 <Image src={p.images[0].src} alt={p.images[0].alt} fill sizes="(min-width:900px) 34vw, 50vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.06]" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100" />
                 <span className="absolute inset-0 rounded-sm ring-1 ring-inset ring-gold/0 transition-[box-shadow] duration-300 [@media(hover:hover)]:group-hover:ring-gold/60" />
@@ -117,7 +117,7 @@ export function Mosaic({ projects }: { projects: Project[] }) {
           <h3 className="font-display text-[clamp(3rem,8vw,8rem)] font-light italic leading-[0.9] opacity-0">{focus.title}</h3>
           {focus.story && <p className="max-w-xl font-serif text-xl italic text-bone/80 opacity-0">“{focus.story}”</p>}
           <div className="pointer-events-auto flex flex-wrap gap-3 opacity-0">
-            <Link href={`/projetos/${focus.slug}`} className="inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]">
+            <Link href={`/projetos/${focus.slug}`} data-magnetic className="inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]">
               Ver o projeto
             </Link>
             <Link href="/projetos" className="inline-flex min-h-11 items-center rounded-full border border-bone/25 px-5 text-sm [@media(hover:hover)]:hover:border-bone/60">

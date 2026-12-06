@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { SunBurst } from "@/components/sun/sun-burst";
 import { site } from "@/content/site";
 
 type Answers = { artista: string; local: string; tamanho: string; estilo: string; ideia: string; nome: string };
@@ -259,14 +260,17 @@ export function Quote() {
                 <h3 key={`q-${step}`} data-q className="font-display text-[clamp(1.9rem,3.2vw,3rem)] font-light italic leading-tight">Tudo pronto, {a.nome}.</h3>
                 <pre data-opt className="mt-6 whitespace-pre-wrap rounded-sm bg-ink p-5 font-mono text-sm leading-relaxed text-bone/80">{message}</pre>
                 <div data-opt className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-12 items-center rounded-full bg-gold px-7 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
-                  >
-                    abrir conversa no WhatsApp ↗
-                  </a>
+                  <SunBurst>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-magnetic
+                      className="relative inline-flex min-h-12 items-center rounded-full bg-gold px-7 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+                    >
+                      abrir conversa no WhatsApp ↗
+                    </a>
+                  </SunBurst>
                   {file && canShareFile && (
                     <button type="button" onClick={shareImage} className="inline-flex min-h-12 items-center rounded-full border border-gold/50 px-6 text-sm text-gold-light active:scale-[0.97]">
                       enviar a referência

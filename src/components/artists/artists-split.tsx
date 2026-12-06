@@ -12,13 +12,21 @@ export function ArtistsSplit() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-artist]", {
-          clipPath: "inset(100% 0 0 0)",
-          duration: 1.2,
-          ease: "expo.out",
-          stagger: 0.12,
-          scrollTrigger: { trigger: root.current, start: "top 70%" },
-        });
+        const wide = window.matchMedia("(min-width: 900px)").matches;
+        const [left, right] = gsap.utils.toArray<HTMLElement>("[data-artist]");
+        const split = gsap.timeline({ scrollTrigger: { trigger: "[data-artists-stage]", start: "top 72%" } });
+        if (wide) {
+          split
+            .fromTo("[data-split-sun]", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" })
+            .fromTo("[data-split-beam]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, 0.2)
+            .to("[data-split-sun]", { scale: 0.2, opacity: 0, duration: 0.4, ease: "power2.in" }, 0.55)
+            .to("[data-split-beam='l']", { xPercent: -2600, opacity: 0, duration: 1.1, ease: "expo.inOut" }, 0.6)
+            .to("[data-split-beam='r']", { xPercent: 2600, opacity: 0, duration: 1.1, ease: "expo.inOut" }, 0.6)
+            .fromTo(left, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.6)
+            .fromTo(right, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.6);
+        } else {
+          split.from("[data-artist]", { opacity: 0, x: 40, duration: 0.8, ease: "power3.out", stagger: 0.1 });
+        }
         gsap.from("[data-artists-title]", { opacity: 0, y: 24, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 75%" } });
       });
     },
@@ -48,13 +56,20 @@ export function ArtistsSplit() {
         <p className="max-w-xs text-sm text-bone/60">Escolha quem vai contar a sua história. Cada uma tem seu estilo e sua agenda.</p>
       </div>
 
-      <div className="flex flex-col gap-4 min-[900px]:h-[78svh] min-[900px]:flex-row" onMouseLeave={() => focus(null)}>
+      <div data-artists-stage className="relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] min-[900px]:mx-0 min-[900px]:h-[78svh] min-[900px]:overflow-visible min-[900px]:px-0 min-[900px]:pb-0" onMouseLeave={() => focus(null)}>
+        {/* o sol que se parte em dois feixes (desktop) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-20 hidden place-items-center min-[900px]:grid">
+          <span data-split-sun className="absolute size-24 rounded-full opacity-0" style={{ background: "radial-gradient(circle, #fff3cf, rgba(217,181,106,0.7) 40%, transparent 70%)" }} />
+          <span data-split-beam="l" className="absolute h-full w-px origin-center scale-y-0 bg-gradient-to-b from-transparent via-gold-light to-transparent" />
+          <span data-split-beam="r" className="absolute h-full w-px origin-center scale-y-0 bg-gradient-to-b from-transparent via-gold-light to-transparent" />
+        </div>
         {artists.map((a) => (
           <article
             key={a.slug}
             data-artist={a.slug}
             onMouseEnter={() => focus(a.slug)}
-            className="relative flex min-h-[70svh] flex-1 basis-0 overflow-hidden rounded-sm bg-ink-2 min-[900px]:min-h-0"
+            data-cursor="ver"
+            className="relative flex min-h-[70svh] w-[85vw] shrink-0 snap-center overflow-hidden rounded-sm bg-ink-2 min-[900px]:min-h-0 min-[900px]:w-auto min-[900px]:flex-1 min-[900px]:basis-0"
           >
             {a.portrait ? (
               <Image data-portrait src={a.portrait} alt={`Trabalho de ${a.name}`} fill sizes="(min-width:900px) 60vw, 100vw" className="scale-[1.08] object-cover grayscale-[0.6]" />

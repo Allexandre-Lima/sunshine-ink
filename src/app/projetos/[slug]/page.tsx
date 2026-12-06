@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, getProjects } from "@/content";
 import { categoryLabel } from "@/content/labels";
+import { Loupe } from "@/components/projects/loupe";
+import { NextChapter } from "@/components/projects/next-chapter";
 import { ProjectReveal } from "@/components/projects/project-reveal";
 import { Footer } from "@/components/sections/footer";
 
@@ -33,7 +35,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="grid gap-4">
               {p.images.map((img, k) => (
                 <div key={img.src} data-reveal-photo className="relative aspect-[4/5] overflow-hidden rounded-sm bg-ink-2">
-                  <Image src={img.src} alt={img.alt} fill priority={k === 0} sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+                  {k === 0 ? (
+                    <Loupe src={img.src}>
+                      <Image src={img.src} alt={img.alt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+                    </Loupe>
+                  ) : (
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+                  )}
                 </div>
               ))}
             </div>
@@ -48,19 +56,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ) : (
                 <p data-reveal className="mt-8 text-sm text-bone/50">A história deste projeto entra aqui, contada pela artista.</p>
               )}
-              <dl data-reveal className="mt-10 grid grid-cols-2 gap-6 border-t border-bone/12 pt-6 text-sm">
+              <dl data-ficha className="mt-10 grid grid-cols-2 gap-6 border-t border-bone/12 pt-6 text-sm">
                 <div>
                   <dt className="label">local</dt>
-                  <dd className="mt-1">{p.bodyPart}</dd>
+                  <dd data-ficha-line className="mt-1">{p.bodyPart}</dd>
                 </div>
                 <div>
                   <dt className="label">estilo</dt>
-                  <dd className="mt-1">{p.categories.map((c) => categoryLabel[c]).join(" · ")}</dd>
+                  <dd data-ficha-line className="mt-1">{p.categories.map((c) => categoryLabel[c]).join(" · ")}</dd>
                 </div>
                 {p.sessions ? (
                   <div>
                     <dt className="label">tempo</dt>
-                    <dd className="mt-1">{p.sessions}</dd>
+                    <dd data-ficha-line className="mt-1">{p.sessions}</dd>
                   </div>
                 ) : null}
               </dl>
@@ -74,19 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
-          <Link href={`/projetos/${next.slug}`} className="group block border-t border-bone/12 px-5 py-14 md:px-10">
-            <div className="mx-auto flex max-w-[1400px] items-end justify-between gap-6">
-              <div>
-                <p className="text-xs text-bone/50">próximo capítulo</p>
-                <p className="mt-2 font-display text-[clamp(2rem,6vw,6rem)] font-light leading-none tracking-tight transition-transform duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:translate-x-2">
-                  {next.title} →
-                </p>
-              </div>
-              <div className="relative hidden aspect-[4/5] w-32 shrink-0 overflow-hidden rounded-sm md:block">
-                <Image src={next.images[0].src} alt="" fill sizes="128px" className="object-cover" />
-              </div>
-            </div>
-          </Link>
+          <NextChapter slug={next.slug} title={next.title} image={next.images[0].src} />
         </ProjectReveal>
       </main>
       <Footer />
