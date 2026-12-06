@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/* Tokens aprovados: preto tinta, cinza concreto, creme/osso + verde-limão das capas */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0b0a;
+  --ink-2: #161614;
+  --concrete: #2a2a27;
+  --concrete-light: #8a8984;
+  --bone: #ede8df;
+  --bone-2: #ddd6ca;
+  --lime: #ddf247;
+
+  /* Curvas (princípios Emil): saídas rápidas e naturais */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-concrete: var(--concrete);
+  --color-concrete-light: var(--concrete-light);
+  --color-bone: var(--bone);
+  --color-bone-2: var(--bone-2);
+  --color-lime: var(--lime);
+  --font-display: var(--font-unbounded);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-jetbrains-mono);
+  --ease-out-strong: var(--ease-out);
+  --ease-in-out-strong: var(--ease-in-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Capítulos alternados: escuro / claro */
+[data-chapter="dark"] { background: var(--ink); color: var(--bone); }
+[data-chapter="light"] { background: var(--bone); color: var(--ink); }
+
+::selection { background: var(--lime); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
