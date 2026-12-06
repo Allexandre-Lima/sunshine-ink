@@ -52,3 +52,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* troca de pergunta no orçamento: entrada curta, ease-out (interrompível) */
+.quote-step { animation: quote-in 260ms var(--ease-out) both; }
+@keyframes quote-in { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) { .quote-step { animation: none; } }

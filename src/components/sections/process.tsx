@@ -1,0 +1,90 @@
+"use client";
+import Image from "next/image";
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { bigTattooFactors } from "@/content/site";
+
+const steps = [
+  { t: "Você conta a ideia", d: "Pelo orçamento guiado aqui embaixo: local do corpo, tamanho, estilo e a história por trás." },
+  { t: "A gente monta o projeto", d: "O desenho nasce no tablet, sob medida para o seu corpo, e é ajustado com você antes da sessão." },
+  { t: "Sessão", d: "Projeto grande pode ser em uma sessão longa ou em várias, conforme tamanho, tempo e local." },
+  { t: "Cicatrização", d: "Você sai com as orientações de cuidado, e o retoque é combinado depois." },
+];
+
+export function Process() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-step]", {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: "[data-steps]", start: "top 75%" },
+        });
+        // linha que se desenha enquanto os passos passam
+        gsap.fromTo("[data-steps-line]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 70%", end: "bottom 60%", scrub: true } });
+        gsap.from("[data-factor]", {
+          yPercent: 100,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.05,
+          scrollTrigger: { trigger: "[data-factors]", start: "top 80%" },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} data-chapter="light" className="px-5 py-24 md:px-10 lg:py-32" aria-labelledby="proc-titulo">
+      <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <p className="text-xs text-ink/60">sem mistério</p>
+          <h2 id="proc-titulo" className="mt-4 font-display text-[clamp(2rem,4.4vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+            Como é
+            <br />
+            tatuar comigo
+          </h2>
+          <div className="relative mt-10 aspect-square max-w-md overflow-hidden rounded-sm bg-bone-2">
+            <Image src="/work/rascunho-tablet-limpo.jpg" alt="Projeto de braço sendo desenhado no tablet" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" />
+          </div>
+        </div>
+
+        <div>
+          <ol data-steps className="relative grid gap-10 pl-8">
+            <span data-steps-line aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-ink/25" />
+            {steps.map((s, i) => (
+              <li key={s.t} data-step className="relative">
+                <span aria-hidden className="absolute -left-8 top-1.5 grid size-[15px] place-items-center rounded-full border border-ink bg-bone">
+                  <span className="size-[5px] rounded-full bg-ink" />
+                </span>
+                <p className="text-xs text-ink/50">passo {i + 1}</p>
+                <h3 className="mt-1 font-display text-2xl font-semibold uppercase tracking-tight">{s.t}</h3>
+                <p className="mt-2 max-w-md leading-relaxed text-ink/75">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-16 rounded-sm bg-ink p-7 text-bone md:p-9">
+            <p className="font-serif text-2xl italic leading-snug">antes de fechar uma tattoo grande, olha só:</p>
+            <ul data-factors className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              {bigTattooFactors.map((f) => (
+                <li key={f} className="overflow-hidden">
+                  <span data-factor className="block font-display text-[clamp(1.25rem,2.2vw,2rem)] font-semibold uppercase text-lime">
+                    {f}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-bone/70">são seis coisas que mudam o resultado e a sua experiência.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
