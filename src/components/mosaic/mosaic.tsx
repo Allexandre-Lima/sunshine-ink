@@ -12,7 +12,7 @@ const SPANS = [
   ["1 / 3", "3 / 5"], ["3 / 4", "3 / 4"], ["3 / 4", "4 / 5"], ["4 / 6", "3 / 4"], ["4 / 5", "4 / 5"], ["5 / 6", "4 / 5"], ["6 / 7", "3 / 5"],
 ];
 const FOCUS = 6;
-const FOCUS_SLUG = "gueixa-hannya";
+const FOCUS_SLUG = "costas-las-vegas";
 
 // pseudo-aleatório determinístico para o "caos" inicial
 const rnd = (i: number, k: number) => {

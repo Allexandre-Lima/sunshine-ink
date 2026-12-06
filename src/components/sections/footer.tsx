@@ -5,6 +5,13 @@ import { useLenis } from "lenis/react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/content/site";
 import { SunshineLogo } from "@/components/sun/sunshine-logo";
+import { InstagramIcon, WhatsAppIcon } from "@/components/social-icons";
+
+const socials = [
+  { href: "https://www.instagram.com/_sunshineink/", who: "Estúdio", handle: "@_sunshineink", icon: "ig" },
+  { href: "https://www.instagram.com/leticiacardoso.tattoo/", who: "Leticia", handle: "@leticiacardoso.tattoo", icon: "ig" },
+  { href: `https://wa.me/${site.whatsapp}`, who: "WhatsApp", handle: "(43) 99988-1127", icon: "wa" },
+] as const;
 
 const nav = [
   { href: "/#estudio", label: "Estúdio" },
@@ -52,7 +59,30 @@ export function Footer() {
           <SunshineLogo className="w-full" />
         </div>
 
-        <div className="mt-6 flex justify-center">
+        {/* redes: estúdio e artistas (Luisa entra quando tivermos o @ dela) */}
+        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          {socials.map((sx) => (
+            <li key={sx.href} data-footer-col>
+              <a
+                href={sx.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${sx.who}: ${sx.handle}`}
+                className="group flex min-h-12 items-center gap-3 rounded-full border border-gold/30 py-2 pl-2 pr-5 transition-[transform,border-color,background-color] duration-200 ease-[var(--ease-out)] active:scale-[0.97] [@media(hover:hover)]:hover:border-gold [@media(hover:hover)]:hover:bg-gold/10"
+              >
+                <span className="grid size-9 place-items-center rounded-full bg-gold/15 text-gold-light transition-[transform,background-color,color] duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:rotate-[-8deg] [@media(hover:hover)]:group-hover:bg-gold [@media(hover:hover)]:group-hover:text-ink">
+                  {sx.icon === "ig" ? <InstagramIcon /> : <WhatsAppIcon />}
+                </span>
+                <span className="text-left leading-tight">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-gold">{sx.who}</span>
+                  <span className="block text-sm text-bone/85">{sx.handle}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex justify-center">
           <Link
             href="/#orcamento"
             className="inline-flex min-h-12 items-center rounded-full bg-gold px-8 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
