@@ -43,7 +43,6 @@ export const projects: Project[] = [
     bodyPart: "Braço inteiro",
     images: [
       { src: "/work/braco-pet-homenagens.jpg", alt: "Braço com retrato de husky, olho e elementos geométricos", kind: "resultado" },
-      { src: "/work/rascunho-tablet.jpg", alt: "Rascunho do projeto no tablet", kind: "rascunho" },
     ],
   },
   {
