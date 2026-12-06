@@ -12,3 +12,8 @@ export async function getProjects(): Promise<Project[]> {
 export async function getProject(slug: string): Promise<Project | undefined> {
   return projects.find((p) => p.slug === slug);
 }
+
+export async function getFeaturedProjects(): Promise<Project[]> {
+  const order = ["polvo-perna", "costas-las-vegas", "braco-pet-homenagens", "gueixa-hannya", "costas-maior-projeto-leao", "old-school-cobertura", "sereia-fine-line"];
+  return projects.filter((p) => p.featured).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+}

@@ -8,5 +8,7 @@ export type Project = {
   categories: Category[];
   bodyPart: string;
   sessions?: string;
+  /** aparece nos capítulos da home */
+  featured?: boolean;
   images: { src: string; alt: string; kind: "rascunho" | "resultado" | "cicatrizada" | "processo" }[];
 };

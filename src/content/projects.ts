@@ -8,6 +8,7 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     slug: "polvo-perna",
+    featured: true,
     title: "Polvo",
     story:
       "Polvo significa inteligência, flexibilidade e adaptação. Coragem foi fechar o joelho e a canela de uma vez só.",
@@ -26,6 +27,7 @@ export const projects: Project[] = [
   },
   {
     slug: "costas-las-vegas",
+    featured: true,
     title: "Las Vegas",
     story: "O cliente queria colocar Las Vegas inteira num fechamento de costas. No final deu tudo certo.",
     categories: ["realismo", "blackwork", "fechamentos"],
@@ -34,6 +36,7 @@ export const projects: Project[] = [
   },
   {
     slug: "braco-pet-homenagens",
+    featured: true,
     title: "Família no braço",
     story: "Retrato de pet, o olho da namorada e homenagens para a família, juntos em um projeto.",
     categories: ["realismo", "homenagens"],
@@ -45,6 +48,7 @@ export const projects: Project[] = [
   },
   {
     slug: "costas-maior-projeto-leao",
+    featured: true,
     title: "O maior projeto",
     story: "O maior projeto que ela fez até agora.",
     categories: ["realismo", "fechamentos"],
@@ -53,6 +57,7 @@ export const projects: Project[] = [
   },
   {
     slug: "old-school-cobertura",
+    featured: true,
     title: "Born to lose",
     story: "Old school preto e vermelho que nasceu de uma cobertura. Consegue achar onde foi coberto?",
     categories: ["coberturas"],
@@ -61,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gueixa-hannya",
+    featured: true,
     title: "Gueixa e hannya",
     story: "",
     categories: ["realismo", "blackwork"],
@@ -93,6 +99,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sereia-fine-line",
+    featured: true,
     title: "Sereia",
     story: "Fine line cheio de detalhes.",
     categories: ["delicadas"],
