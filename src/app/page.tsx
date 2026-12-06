@@ -1,4 +1,4 @@
-import { Hero } from "@/components/hero/hero";
+import { SunHero } from "@/components/sun/sun-hero";
 import { Manifesto } from "@/components/manifesto/manifesto";
 import { Chapters } from "@/components/chapters/chapters";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -12,7 +12,7 @@ export default async function Home() {
   return (
     <>
       <main>
-        <Hero image="/work/costas-relogio-leao.jpg" imageAlt="Costas fechadas com relógio, leão e rosas em realismo" />
+        <SunHero image="/work/leticia-estudio-retrato.jpg" />
         <Manifesto />
         <Chapters projects={featured} />
         <Process />

@@ -9,6 +9,8 @@
   --bone: #ede8df;
   --bone-2: #ddd6ca;
   --lime: #ddf247;
+  --gold: #c9a45a;
+  --gold-light: #f3dc9a;
 
   /* Curvas (princípios Emil): saídas rápidas e naturais */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -23,10 +25,12 @@
   --color-bone: var(--bone);
   --color-bone-2: var(--bone-2);
   --color-lime: var(--lime);
-  --font-display: var(--font-unbounded);
-  --font-serif: var(--font-instrument-serif);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --font-display: var(--font-cormorant);
+  --font-serif: var(--font-cormorant);
   --font-mono: var(--font-jetbrains-mono);
-  --font-sans: var(--font-jetbrains-mono);
+  --font-sans: var(--font-instrument-sans);
   --ease-out-strong: var(--ease-out);
   --ease-in-out-strong: var(--ease-in-out);
 }
@@ -47,7 +51,7 @@ html.lenis, html.lenis body { height: auto; }
 [data-chapter="dark"] { background: var(--ink); color: var(--bone); }
 [data-chapter="light"] { background: var(--bone); color: var(--ink); }
 
-::selection { background: var(--lime); color: var(--ink); }
+::selection { background: var(--gold); color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

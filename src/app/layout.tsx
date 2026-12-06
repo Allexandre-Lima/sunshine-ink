@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Unbounded, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Cormorant, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
-const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", weight: ["400", "600", "800"] });
-const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument-serif", weight: "400", style: ["normal", "italic"] });
+const cormorant = Cormorant({ subsets: ["latin"], variable: "--font-cormorant", weight: ["300", "400", "500", "600"], style: ["normal", "italic"] });
+const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans", weight: ["400", "500", "600"] });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title: "Leticia Cardoso · Tatuagem em Londrina",
-  description: "Realismo e blackwork em Londrina. Histórias transformadas em arte na pele.",
+  title: "Sunshine Ink · Estúdio de tatuagem em Londrina",
+  description: "Estúdio de tatuagem em Londrina com Leticia Cardoso e Luisa. Histórias transformadas em arte na pele.",
   robots: { index: false, follow: false }, // prévia: não indexar
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${unbounded.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-mono">
+    <html lang="pt-BR" className={`${cormorant.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
