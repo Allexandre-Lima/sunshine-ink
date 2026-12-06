@@ -49,12 +49,12 @@ export function Studio() {
         <div data-studio-rule className="mt-14 h-px origin-left bg-gradient-to-r from-gold via-gold-light to-transparent" />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <div data-studio-photo className="relative aspect-[16/11] overflow-hidden rounded-sm bg-ink-2">
-            <Image src="/work/costas-las-vegas.jpg" alt="Costas fechadas com Las Vegas em realismo" fill sizes="(min-width:1024px) 58vw, 100vw" className="scale-[1.18] object-cover object-[50%_35%]" />
+          <div data-studio-photo className="relative aspect-[4/5] overflow-hidden rounded-sm bg-ink-2 lg:aspect-[5/6]">
+            <Image src="/work/costas-maior-projeto-leao.jpg" alt="Costas fechadas com leão em realismo" fill sizes="(min-width:1024px) 58vw, 100vw" className="scale-[1.18] object-cover object-[50%_30%]" />
           </div>
           <div className="flex flex-col justify-between gap-10">
-            <div data-studio-photo className="relative aspect-[4/3] overflow-hidden rounded-sm bg-ink-2">
-              <Image src="/work/rascunho-tablet-limpo.jpg" alt="Desenho do projeto no tablet" fill sizes="(min-width:1024px) 40vw, 100vw" className="scale-[1.18] object-cover" />
+            <div data-studio-photo className="relative aspect-[4/5] overflow-hidden rounded-sm bg-ink-2">
+              <Image src="/work/polvo-perna.jpg" alt="Polvo fechando joelho e canela" fill sizes="(min-width:1024px) 40vw, 100vw" className="scale-[1.18] object-cover object-[50%_35%]" />
             </div>
             <dl data-studio-facts className="grid grid-cols-3 gap-4 text-sm">
               {facts.map((f) => (

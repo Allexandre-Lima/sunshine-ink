@@ -1,38 +1,102 @@
+"use client";
+import Link from "next/link";
+import { useRef } from "react";
+import { useLenis } from "lenis/react";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/content/site";
+import { SunshineLogo } from "@/components/sun/sunshine-logo";
+
+const nav = [
+  { href: "/#estudio", label: "Estúdio" },
+  { href: "/#artistas", label: "Artistas" },
+  { href: "/projetos", label: "Trabalhos" },
+  { href: "/#cuidados", label: "Cuidados" },
+  { href: "/#duvidas", label: "Dúvidas" },
+  { href: "/#orcamento", label: "Orçamento" },
+];
 
 export function Footer() {
+  const root = useRef<HTMLElement>(null);
+  const lenis = useLenis();
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // o pôr do sol: raios da logo se desenham e o brilho cresce conforme o fim da página chega
+        const rays = gsap.utils.toArray<SVGLineElement>("[data-logo-ray]");
+        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", end: "bottom bottom", scrub: 0.8 } });
+        tl.fromTo(rays, { strokeDashoffset: (_i, el: SVGLineElement) => Number(el.dataset.len) }, { strokeDashoffset: 0, stagger: { each: 0.015, from: "center" }, ease: "power2.out" }, 0)
+          .fromTo("[data-footer-glow]", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, ease: "none" }, 0)
+          .fromTo("[data-footer-logo] text", { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.4 }, 0.1)
+          .from("[data-footer-col]", { opacity: 0, y: 24, stagger: 0.08, ease: "power3.out", duration: 0.4 }, 0.4);
+        // respiração contínua do brilho
+        gsap.to("[data-footer-glow]", { "--glow": 1.12, duration: 3.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <footer data-chapter="dark" className="px-5 pb-10 pt-24 md:px-10">
-      <div className="mx-auto max-w-[1400px]">
-        <p className="font-display text-[clamp(3rem,13vw,13rem)] font-light uppercase leading-[0.85] tracking-[0.04em]">
-          Sunshine
-          <br />
-          <span className="text-gold">Ink</span>
-        </p>
-        <div className="mt-12 grid gap-8 border-t border-bone/15 pt-8 text-sm sm:grid-cols-3">
-          <div>
+    <footer ref={root} data-chapter="dark" className="relative overflow-hidden px-5 pb-10 pt-28 md:px-10">
+      <div
+        data-footer-glow
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[38%] size-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full [transform:scale(var(--glow,1))]"
+        style={{ background: "radial-gradient(circle, rgba(232,196,120,0.22), rgba(201,164,90,0.06) 40%, transparent 65%)" }}
+      />
+
+      <div className="relative mx-auto max-w-[1400px]">
+        <p className="text-center font-serif text-[clamp(1.5rem,3vw,2.5rem)] italic text-bone/80">transformando histórias em arte na pele</p>
+        <div data-footer-logo className="mx-auto mt-6 w-full max-w-[880px]">
+          <SunshineLogo className="w-full" />
+        </div>
+
+        <div className="mt-6 flex justify-center">
+          <Link
+            href="/#orcamento"
+            className="inline-flex min-h-12 items-center rounded-full bg-gold px-8 text-sm font-medium text-ink transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+          >
+            Agendar sessão
+          </Link>
+        </div>
+
+        <div className="mt-20 grid gap-10 border-t border-gold/20 pt-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div data-footer-col>
             <p className="label">estúdio</p>
-            <p className="mt-2">{site.studio}</p>
-            <p>{site.address}</p>
-            <p>{site.city}</p>
+            <p className="mt-3">{site.studio}</p>
+            <p className="text-bone/70">{site.address}</p>
+            <p className="text-bone/70">{site.city}</p>
           </div>
-          <div>
+          <div data-footer-col>
+            <p className="label">navegue</p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5">
+              {nav.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-bone/75 transition-colors duration-150 [@media(hover:hover)]:hover:text-gold-light">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div data-footer-col>
             <p className="label">contato</p>
-            <a className="mt-2 block" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
-              WhatsApp (43) 99988-1127 ↗
-            </a>
-            <a className="block" href="https://www.instagram.com/_sunshineink/" target="_blank" rel="noreferrer">
-              @_sunshineink ↗
-            </a>
-            <a className="block" href={site.instagram} target="_blank" rel="noreferrer">
-              @leticiacardoso.tattoo ↗
-            </a>
+            <a className="mt-3 block text-bone/75 [@media(hover:hover)]:hover:text-gold-light" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp (43) 99988-1127 ↗</a>
+            <a className="block text-bone/75 [@media(hover:hover)]:hover:text-gold-light" href="https://www.instagram.com/_sunshineink/" target="_blank" rel="noreferrer">@_sunshineink ↗</a>
+            <a className="block text-bone/75 [@media(hover:hover)]:hover:text-gold-light" href={site.instagram} target="_blank" rel="noreferrer">@leticiacardoso.tattoo ↗</a>
           </div>
-          <div className="sm:text-right">
-            <p className="label">estúdio de tatuagem · Londrina</p>
-            <p className="mt-2 font-serif text-xl italic">transformando histórias em arte na pele</p>
+          <div data-footer-col className="flex flex-col items-start gap-3 lg:items-end">
+            <p className="label">de volta ao começo</p>
+            <button
+              type="button"
+              onClick={() => (lenis ? lenis.scrollTo(0, { duration: 2.2 }) : window.scrollTo({ top: 0, behavior: "smooth" }))}
+              className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-gold/40 px-5 text-sm text-gold-light transition-[transform,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] [@media(hover:hover)]:hover:border-gold"
+            >
+              ver o sol nascer de novo
+              <span aria-hidden className="transition-transform duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:-translate-y-1">↑</span>
+            </button>
           </div>
         </div>
+        <p className="mt-12 text-xs text-bone/40">© 2026 Sunshine Ink · Londrina, PR</p>
       </div>
     </footer>
   );

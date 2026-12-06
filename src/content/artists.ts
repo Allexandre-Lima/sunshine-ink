@@ -14,7 +14,7 @@ export const artists: Artist[] = [
     name: "Leticia Cardoso",
     styles: "Realismo e blackwork",
     instagram: "https://www.instagram.com/leticiacardoso.tattoo/",
-    portrait: "/work/costas-maior-projeto-leao.jpg",
+    portrait: "/work/costas-las-vegas.jpg",
     works: [
       { src: "/work/costas-relogio-leao.jpg", alt: "Costas com relógio e leão" },
       { src: "/work/gueixa-hannya.jpg", alt: "Gueixa e máscara hannya" },
