@@ -56,6 +56,7 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
             end: "+=140%",
             pin: true,
             scrub: true,
+            refreshPriority: 10, // a abertura é criada depois (aguarda WebGL); recalcula antes das seções abaixo
             onUpdate: (self) => (ink.current.progress = self.progress),
           },
         });
@@ -101,7 +102,10 @@ export function Hero({ image, imageAlt }: { image: string; imageAlt: string }) {
   }, [env]);
 
   useEffect(() => {
-    const id = setTimeout(() => ScrollTrigger.refresh(), 300);
+    const id = setTimeout(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    }, 300);
     return () => clearTimeout(id);
   }, [env]);
 
