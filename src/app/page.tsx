@@ -2,6 +2,8 @@ import { SunHero } from "@/components/sun/sun-hero";
 import { SunDivider } from "@/components/sun/sun-divider";
 import { Studio } from "@/components/studio/studio";
 import { ArtistsSplit } from "@/components/artists/artists-split";
+import { CareGuide } from "@/components/care/care-guide";
+import { Faq } from "@/components/care/faq";
 import { Mosaic } from "@/components/mosaic/mosaic";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Process } from "@/components/sections/process";
@@ -26,7 +28,11 @@ export default async function Home() {
         <SunDivider />
         <Process />
         <SunDivider />
+        <CareGuide />
+        <SunDivider />
         <Testimonials />
+        <SunDivider />
+        <Faq />
         <SunDivider />
         <Quote />
       </main>
